@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
-## [1.3.0] - 2026-11-28
+## [1.3.0] - 2026-12-07
 
 Fixes, tests and docs in this release were developed with Claude (Anthropic) and reviewed by Manu Chatterjee.
 
