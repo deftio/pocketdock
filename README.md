@@ -101,6 +101,10 @@ uv run mypy --strict python/     # Type checking (strict mode)
 uv run mkdocs serve              # Local docs site
 ```
 
+## Security
+
+Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
+
 ## License
 
 BSD-2-Clause. Copyright (c) deftio llc.

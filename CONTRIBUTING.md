@@ -109,14 +109,15 @@ uv run pre-commit run --all-files && uv run pytest
 ### 7. Ship
 
 - Push branch and open PR
-- CI must pass (lint + test matrix 3.10–3.13 + audit + docs build)
+- CI must pass: lint, the test matrix (Python 3.10–3.13 × Podman and Docker), audit, docs build, and CodeQL (Python and GitHub Actions)
+- Workflows run with a read-only `GITHUB_TOKEN` by default; grant extra permissions per job, only where needed
 - Merge to `main`
 
 ## Release Flow
 
 After merging a version bump to `main`:
 
-1. **Verify CI passes on `main`** — all jobs green (lint, test matrix, docs, audit)
+1. **Verify CI passes on `main`** — all jobs green (lint, test matrix, docs, audit, CodeQL)
 2. **Confirm GitHub Pages deployed** — the `docs` job in CI builds and deploys to Pages on every push to `main`
 3. **Tag the release**:
    ```bash
@@ -129,9 +130,15 @@ After merging a version bump to `main`:
 
 The publish workflow (`publish.yml`) runs automatically on `release: published` events. Do **not** manually upload to PyPI.
 
+Release safeguards on GitHub:
+
+- `v*` tags are protected by a ruleset: once pushed they cannot be moved or deleted. If a tag is wrong, release a new patch version instead.
+- The `pypi` environment only deploys from `v*` tags, so only a tagged release can publish to PyPI.
+- Releases attach `pocketdock.pyz`, a single-file CLI built with shiv.
+
 ### Version Bumping
 
-- Update `version` in `pyproject.toml`
+- Update the version in `pyproject.toml`, `mkdocs.yml` (`extra.version` and `copyright`), `docs/reference/api.md`, `tests/test_import.py` and `tests/test_cli_unit.py`
 - Add a dated entry in `CHANGELOG.md`
 - Commit as `chore: bump version to {X.Y.Z}`
 - Follow [Semantic Versioning](https://semver.org/): breaking = major, feature = minor, fix = patch

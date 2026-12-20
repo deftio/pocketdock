@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-19
+
+### Security
+
+- CI and publish workflows now grant the `GITHUB_TOKEN` least-privilege permissions: read-only by default; `id-token: write` only on the PyPI publish job and `contents: write` only on the job that uploads release downloads (fixes three CodeQL `actions/missing-workflow-permissions` alerts)
+- Repository security settings: CodeQL code scanning (Python and GitHub Actions), Dependabot alerts and private vulnerability reporting are enabled; `v*` release tags are protected from being moved or deleted; the `pypi` publishing environment only deploys from `v*` tags; merged branches are deleted automatically
+- `SECURITY.md` explains how to report vulnerabilities privately
+- CONTRIBUTING.md documents the CI checks, workflow permissions and release safeguards, and lists every file that carries the version number
+
 ## [1.3.1] - 2026-12-19
 
 ### Removed
