@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.2] - 2026-12-19
+
+### Security
+
+- CI and publish workflows now grant the `GITHUB_TOKEN` least-privilege permissions: read-only by default; `id-token: write` only on the PyPI publish job and `contents: write` only on the job that uploads release downloads (fixes three CodeQL `actions/missing-workflow-permissions` alerts)
+
 ## [1.3.1] - 2026-12-19
 
 ### Removed
