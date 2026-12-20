@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-19
+
+### Removed
+
+- The `[agent]` optional extra (`litellm`, `python-dotenv`) and the `pocketdock-agent.pyz` release download. No pocketdock code used them, so they only added about 60 unpinned third-party packages. `pip install pocketdock[agent]` now installs plain pocketdock (pip warns about the unknown extra). An LLM agent mode is still tracked in [#16](https://github.com/deftio/pocketdock/issues/16)
+
 ## [1.3.0] - 2026-12-18
 
 Fixes, tests and docs in this release were developed with Claude (Anthropic) and reviewed by Manu Chatterjee.

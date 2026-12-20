@@ -10,8 +10,7 @@ Get a container running in under a minute.
 ## Install
 
 ```bash
-pip install pocketdock          # SDK + CLI
-pip install pocketdock[agent]   # + LLM agent
+pip install pocketdock   # SDK + CLI
 ```
 
 ## Build the Minimal Image

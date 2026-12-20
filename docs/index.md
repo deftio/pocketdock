@@ -52,17 +52,9 @@ with create_new_container() as c:
 
 ## Install
 
-=== "Standard"
-
-    ```bash
-    pip install pocketdock
-    ```
-
-=== "With LLM Agent"
-
-    ```bash
-    pip install pocketdock[agent]
-    ```
+```bash
+pip install pocketdock
+```
 
 Single-file downloads (no pip required) are available from [GitHub Releases](https://github.com/deftio/pocketdock/releases).
 
