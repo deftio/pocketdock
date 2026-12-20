@@ -90,7 +90,7 @@ Return the package version string.
 
 #### `__version__: str`
 
-Package version (e.g., `"1.3.0"`).
+Package version (e.g., `"1.3.1"`).
 
 ---
 

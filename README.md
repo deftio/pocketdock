@@ -43,8 +43,7 @@ with create_new_container() as c:
 ## Install
 
 ```bash
-pip install pocketdock          # SDK + CLI (includes click, rich)
-pip install pocketdock[agent]   # + LLM agent (litellm, python-dotenv)
+pip install pocketdock   # SDK + CLI (includes click, rich)
 ```
 
 Single-file downloads (no pip required) are available from [GitHub Releases](https://github.com/deftio/pocketdock/releases).
